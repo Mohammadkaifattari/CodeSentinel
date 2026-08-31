@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CodeSentinel Design System
+   Precision instrument, not a SaaS dashboard.
+   ============================================================ */
+
+/* ---------- Type Scale (CSS custom properties) ---------- */
+:root {
+  --text-display: clamp(2rem, 4vw + 1rem, 2.75rem);
+  --text-title: 1.5rem;
+  --text-heading: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-ui: 0.8125rem;
+  --text-caption: 0.75rem;
+  --text-mono-sm: 0.75rem;
+
+  --tracking-display: -0.025em;
+  --tracking-title: -0.02em;
+  --tracking-heading: -0.01em;
+  --tracking-body: 0em;
+  --tracking-ui: 0.01em;
+  --tracking-caption: 0.02em;
+  --tracking-mono-sm: 0em;
+
+  --leading-display: 1.15;
+  --leading-title: 1.2;
+  --leading-heading: 1.3;
+  --leading-body: 1.55;
+  --leading-ui: 1.4;
+  --leading-caption: 1.4;
+  --leading-table: 1.4;
+
+  --measure-prose: 70ch;
+}
+
+/* ---------- Base Neutral Ladder (11 steps, warm) ----------
+   Derived neutrals with consistent chroma, not Tailwind gray.
+   Dark is a deep desaturated ink (L* ~14), light is soft paper (L* ~97). */
+:root {
+  --base-0: #f7f6f4; /* L* ~97 - light paper */
+  --base-1: #efeeeb;
+  --base-2: #e4e2dd;
+  --base-3: #d6d3cd;
+  --base-4: #b8b4ad;
+  --base-5: #98938c;
+  --base-6: #75716b;
+  --base-7: #524f4a;
+  --base-8: #33312e;
+  --base-9: #1e1d1b;
+  --base-10: #131311; /* L* ~14 - deep ink */
+
+  --foreground: #1e1d1b;
+  --foreground-muted: #524f4a;
+  --foreground-faint: #75716b;
+  --surface: #f7f6f4;
+  --surface-raised: #efeeeb;
+  --border: #d6d3cd;
+  --border-strong: #b8b4ad;
+}
+
+.dark {
+  --foreground: #f7f6f4;
+  --foreground-muted: #b8b4ad;
+  --foreground-faint: #75716b;
+  --surface: #131311;
+  --surface-raised: #1e1d1b;
+  --border: #33312e;
+  --border-strong: #524f4a;
+}
+
+/* ---------- Accent (signal amber) ---------- */
+:root {
+  --accent: #d4a017;
+  --accent-hover: #b98a10;
+  --accent-contrast: #131311;
+  --accent-focus-ring: rgba(212, 160, 23, 0.35);
+}
+
+/* ---------- Severity Ramp (colorblind-safe hues) ---------- */
+:root {
+  --sev-critical: #dc2626;
+  --sev-high: #ea580c;
+  --sev-medium: #bd7a05;
+  --sev-low: #2563eb;
+
+  --sev-critical-bg: rgba(220, 38, 38, 0.12);
+  --sev-high-bg: rgba(234, 88, 12, 0.12);
+  --sev-medium-bg: rgba(189, 122, 5, 0.12);
+  --sev-low-bg: rgba(37, 99, 235, 0.10);
+}
+
+/* ---------- Verification States ---------- */
+:root {
+  --verify-confirmed: #2f9e44;
+  --verify-needs-review: #bd7a05;
+  --verify-discarded: #75716b;
+
+  --verify-confirmed-bg: rgba(47, 158, 68, 0.12);
+  --verify-needs-review-bg: rgba(189, 122, 5, 0.12);
+  --verify-discarded-bg: rgba(117, 113, 107, 0.10);
+}
+
+/* ============================================================
+   Tailwind v4 theme mapping
+   ============================================================ */
+@theme inline {
+  --color-background: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-faint: var(--foreground-faint);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+
+  --color-sev-critical: var(--sev-critical);
+  --color-sev-high: var(--sev-high);
+  --color-sev-medium: var(--sev-medium);
+  --color-sev-low: var(--sev-low);
+
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+}
+
+/* ============================================================
+   Base element styles
+   ============================================================ */
+* {
+  border-color: var(--border);
+}
+
+html {
+  background: var(--surface);
+}
+
+body {
+  background: var(--surface);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Dense table row height */
+.table-dense {
+  line-height: var(--leading-table);
+}
+
+/* Fine 1px rule pattern for empty states / decorative frames */
+.rule-pattern {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px);
+  background-size: 100% 24px;
+}
+
+/* Focus ring uses the single accent */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

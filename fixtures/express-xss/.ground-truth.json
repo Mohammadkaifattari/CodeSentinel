@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Reflected XSS via raw insertion of query parameter into HTML response",
+    "category": "xss",
+    "severity": "high",
+    "filePath": "app.ts",
+    "startLine": 9,
+    "endLine": 11,
+    "cwe": "CWE-79",
+    "sink": "res.send(`<h1>Hello, ${name}!</h1>`)",
+    "source": "req.query.name"
+  }
+]

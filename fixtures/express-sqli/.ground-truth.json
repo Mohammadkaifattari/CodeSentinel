@@ -1,0 +1,13 @@
+[
+  {
+    "title": "SQL injection in user search endpoint via unsanitized query parameter",
+    "category": "sql_injection",
+    "severity": "critical",
+    "filePath": "app.ts",
+    "startLine": 17,
+    "endLine": 19,
+    "cwe": "CWE-89",
+    "sink": "pool.promise().query(sql)",
+    "source": "req.query.q"
+  }
+]

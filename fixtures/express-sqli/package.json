@@ -1,0 +1,9 @@
+{
+  "name": "fixture-express-sqli",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "^4.19.0",
+    "mysql2": "^3.9.0"
+  }
+}

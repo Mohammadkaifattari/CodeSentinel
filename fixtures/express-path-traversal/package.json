@@ -1,0 +1,8 @@
+{
+  "name": "fixture-express-path-traversal",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "^4.19.0"
+  }
+}

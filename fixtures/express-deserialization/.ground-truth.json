@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Insecure deserialization of attacker-controlled cookie payload",
+    "category": "insecure_deserialization",
+    "severity": "critical",
+    "filePath": "app.ts",
+    "startLine": 14,
+    "endLine": 17,
+    "cwe": "CWE-502",
+    "sink": "unserialize(Buffer.from(data, 'base64').toString())",
+    "source": "req.cookies.profile"
+  }
+]

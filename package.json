@@ -1,0 +1,39 @@
+{
+  "name": "codesentinel",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval:hackathon": "node --env-file=.env ./node_modules/tsx/dist/cli.mjs scripts/run-hackathon-eval.ts",
+    "eval:results": "node --env-file=.env ./node_modules/tsx/dist/cli.mjs scripts/evaluate.ts",
+    "eval:export": "node --env-file=.env ./node_modules/tsx/dist/cli.mjs scripts/export-trajectories.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "lucide-react": "^0.468.0",
+    "next": "16.3.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "server-only": "^0.0.1",
+    "shiki": "^3.2.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.3",
+    "tailwindcss": "^4",
+    "tsx": "^4.19.3",
+    "typescript": "^5",
+    "vitest": "^2.1.9"
+  }
+}
