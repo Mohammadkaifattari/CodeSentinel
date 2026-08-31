@@ -1,5 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PROJECT_ROOT = path.resolve(__dirname, "..");
 
 /**
  * Read a source file from the workspace with a hard size limit so a single
@@ -39,5 +43,5 @@ export function sliceLines(
 /** Resolve the workspace-relative target root for a fixture path. */
 export function resolveTargetRoot(target: string): string {
   // Targets are relative fixture paths like "fixtures/express-sqli".
-  return path.join(process.cwd(), target);
+  return path.join(PROJECT_ROOT, target);
 }
