@@ -28,7 +28,7 @@ export default async function RunPage({
     run.status === "cancelled";
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex h-full flex-col">
       <RunHeader run={run} findingCount={findings.length} />
       <PhaseRail phases={phases} runStatus={run.status} mode={run.mode} />
 

@@ -119,6 +119,19 @@ export function getGroqAdapter(
           continue;
         }
 
+        if (res.status === 401 || res.status === 403) {
+          const text = await res.text().catch(() => "");
+          lastError = text;
+          const nextKey = keys[(keyIndex + 1) % keys.length];
+          if (keys.length > 1 && nextKey !== apiKeyForAttempt) {
+            console.warn(
+              `[groq] auth error on ${maskApiKey(apiKeyForAttempt)} — trying ${maskApiKey(nextKey)}`,
+            );
+            continue;
+          }
+          throw new Error(`LLM auth failed (${res.status}): ${text.slice(0, 500)}`);
+        }
+
         if (!res.ok) {
           const text = await res.text().catch(() => "");
           throw new Error(`LLM request failed (${res.status}): ${text.slice(0, 500)}`);

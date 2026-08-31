@@ -60,9 +60,9 @@ export default function RootLayout({
         <ThemeInit />
       </head>
       <body className="min-h-full">
-        <div className="flex min-h-screen">
+        <div className="flex h-screen overflow-hidden">
           <Sidebar />
-          <main className="flex-1 min-w-0 border-l border-border">
+          <main className="flex-1 min-w-0 overflow-auto border-l border-border">
             {children}
           </main>
         </div>

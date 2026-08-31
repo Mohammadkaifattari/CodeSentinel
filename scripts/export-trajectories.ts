@@ -28,8 +28,13 @@ function main() {
     const targetRuns = allRuns.filter((r) => r.target === evalCase.fixturePath);
     const { baseline, advanced } = selectLatestRunPair(targetRuns);
 
+    if (!baseline && !advanced) {
+      console.log(`  ⚠ ${evalCase.id}: no completed run found for export`);
+    }
+
     for (const run of [baseline, advanced]) {
       if (!run) continue;
+      if (run.status !== "completed" && run.status !== "completed_with_errors") continue;
       const events = listEvents(run.id);
       if (events.length === 0) continue;
 
